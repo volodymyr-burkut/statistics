@@ -1,0 +1,44 @@
+% main.tex
+
+\documentclass[12pt,a4paper,openany]{book}
+
+% Підключення preamble
+\input{preamble.tex}
+
+\begin{document}
+
+% Титульна сторінка
+\input{titlepage.tex}
+
+% Зміст
+\tableofcontents
+\clearpage
+
+% ======================
+% Частина 1: Теорія
+% ======================
+\part{Основи статистики}
+
+% Вступ до частини 1
+\input{part1/intro1.tex}
+
+% Розділи
+\input{part1/ch01-descriptive.tex}
+% \input{part1/ch02-correlation.tex}
+% \input{part1/ch03-regression.tex}
+% \input{part1/ch04-anova.tex}
+
+% ======================
+% Частина 2: Практика
+% ======================
+\part{Практичні роботи}
+
+% Вступ до частини 2
+\input{part2/intro2.tex}
+
+% Практичні роботи
+\input{part2/lab01.tex}
+% \input{part2/lab02.tex}
+% \input{part2/lab03.tex}
+
+\end{document}

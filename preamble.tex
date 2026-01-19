@@ -1,0 +1,54 @@
+% preamble.tex
+
+% ======================
+% Preamble для методички
+% ======================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[ukrainian]{babel}
+
+\usepackage{lipsum}       % Для placeholder-тексту
+\usepackage{graphicx}     % Зображення
+\usepackage{geometry}     % Формат сторінки
+\geometry{a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm}
+
+% Колонтитули
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % очищаємо всі стандартні колонтитули
+% Номери сторінок зовні розвороту
+\fancyhead[LE,RO]{\thepage}  % L=left, R=right; E=even, O=odd
+% Заголовки розділів всередині
+\fancyhead[RE]{\leftmark}    % розділ для парних сторінок (ліва сторінка)
+\fancyhead[LO]{\rightmark}   % розділ для непарних сторінок (права сторінка)
+
+% Переналаштування plain (для перших сторінок розділів)
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[LE,RO]{\thepage}
+  \fancyhead[RE]{\leftmark}
+  \fancyhead[LO]{\rightmark}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\usepackage{tocloft}  % для керування змістом
+\renewcommand{\cftchapdotsep}{\cftdotsep} % крапочки для розділів
+\renewcommand{\cftsecdotsep}{\cftdotsep} % крапочки для секцій
+
+% Для гіперпосилань
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,       % робимо посилання кольоровими (не рамками)
+    linkcolor=blue,        % внутрішні посилання (розділи, зміст)
+    citecolor=blue,        % посилання на літературу
+    filecolor=blue,        % посилання на файли
+    urlcolor=blue          % URL
+}
+
+% Простий стиль для розділів
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{2pc}{}
